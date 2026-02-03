@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Farruggia Project">
+    <meta name="content-type" content="text/html; charset=utf-8">
+
+    <title>Te quiero mucho..</title>
+    <link rel="shortcut icon" href="./themes/images/page.png" />
+
+    <link href="./themes/librerias/bootstrap.min.css" rel="stylesheet">
+    <link href="./themes/librerias/swiper-bundle.min.css" rel="stylesheet">
+    <link href="./themes/css/styler.css" rel="stylesheet">
+    <link href="./themes/css/colors.css" rel="stylesheet">
+    <link href="./themes/css/fonts.css" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400..900&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Markazi+Text:wght@400..700&family=Radley:ital@0;1&display=swap" rel="stylesheet">
+
+
+</head>
+<body>
+    <!--Nav-->
+    <div class="fixed-top">
+        <nav class="navbar navbar-expand-lg navbar-dark py-2 bg-danger-gradient" id="mainNav" role="navigation">
+            <div class="container">
+                <a href="#" class="navbar-brand d-flex align-items-end me-0 me-lg-3">
+                    <img src="./themes/images/logo-a.png" alt="Logo Te quiero" class="logo-nav">
+                    <p class="font-cinzel-deco text-medium regular text-white mb-0 ms-3">Te quiero mucho,<br>poquito, nada..</p>
+                </a>
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <img src="./themes/images/menu-mob.svg" alt="menu de mobile" style="transform: scale(0.7);">
+                </button>
+                <div class="offcanvas offcanvas-end" id="offcanvasNavbar" tabindex="-1" aria-labelledby="offcanvasNavbarLabel">
+                  <div class="offcanvas-header justify-content-between bg-danger pt-3">
+                    <h5 class="offcanvas-title" id="offcanvasNavbarLabel">
+                      <a href="./" style="text-decoration: none;">
+                        <img src="./themes/images/logo-a.png" class="ms-3 logo-nav"  alt="Logo">
+                      </a>
+                    </h5>
+                    <button type="button" class="btn  border-0 text-reset" data-bs-dismiss="offcanvas"
+                      aria-label="Close">
+                      <img src="./themes/images/x.svg" alt="cierre de menu de mobile" style="transform: scale(0.7);">
+                    </button>
+                  </div>
+                  <div class="offcanvas-body bg-nav" id="menuBotones">
+                      <ul class="bg-white navbar-nav mx-auto rounded-3">
+                        <li class="nav-item">
+                            <a class="nav-link text-start text-lg-center" href="#inicio">Inicio</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-start text-lg-center" href="#nosotros">Nosotros</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-start text-lg-center" href="#productos">Productos</a>
+                        </li>
+                        <li class="nav-item d-block d-lg-none">
+                            <a class="nav-link text-start text-lg-center" href="#contacto">Contacto</a>
+                        </li>
+                        <span class="nav-hov d-none d-lg-block"></span>
+                    </ul>
+                    <div class="d-flex mt-3 mt-lg-0">
+                        <a class="d-none btn-cont-dark rounded rounded-3 d-lg-flex align-items-center px-4 py-2" href="#contacto">
+                            Contacto
+                        </a>
+                        <a class="col-2 col-lg-auto btn-danger rounded rounded-pill d-flex align-items-center px-3 py-3 py-lg-2 ms-0 ms-lg-3 position-relative"
+                        href="" id="cart" data-bs-toggle="modal" data-bs-target="#modalCarrito">
+                            <svg class="text-center mx-auto" xmlns="http://www.w3.org/2000/svg"
+                                width="16" height="16" fill="currentColor"
+                                viewBox="0 0 16 16">
+                                <path d="M.5 1a.5.5 0 0 0 0 1h1.11l.401 1.607 1.498 7.985A.5.5 0 0 0 4 12h1a2 2 0 1 0 0 4 2 2 0 0 0 0-4h7a2 2 0 1 0 0 4 2 2 0 0 0 0-4h1a.5.5 0 0 0 .491-.408l1.5-8A.5.5 0 0 0 14.5 3H2.89l-.405-1.621A.5.5 0 0 0 2 1z"/>
+                            </svg>
+                            <span id="contadorCarrito" class="cart-badge d-none">0</span>
+                        </a>
+                    </div>
+                  </div>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Modal carrito-->
+    <div class="modal fade" id="modalCarrito" tabindex="-1" aria-labelledby="modalCarritoLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title fs-5" id="modalCarritoLabel">Tu carrito</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <h5>Productos:</h5>
+                    <ul id="listaCarrito" class="list-group mb-3"></ul>
+                    <p id="totalCarrito" class="fw-bold"></p>
+            </div>
+            <div class="modal-footer">
+                <a class="btn btn-danger" onclick="vaciarCarrito()">
+                    Borrar carrito
+                </a>
+                <a class="btn btn-danger" data-bs-dismiss="modal"  onclick="finalizarCompra()">
+                    Finalizar compra
+                </a>
+            </div>
+            </div>
+        </div>
+    </div>
+
+    <!--header-->
+    <header class="header-set bg-white-soft" id="inicio">
+        <div class="container">
+            <div class="row align-content-center align-items-center justify-content-around h-100 mt-5">
+                <div class="col-12 col-md-10 col-xl-8">
+                    <div class="card bg-primary-gradient border border-3 border-warning rounded-5 mt-5">
+                        <div class="card-body mb-5">
+                            <div class="card-title bg-transparent border-0 ps-5 pt-4 mt-3">
+                                <p class="text-xxl bold font-cinzel text-white text-center mt-5 mb-4">Bienvenido a:</p>
+                            </div>
+                            <h1 class="card-text font-cinzel-deco text-xxl regular text-center text-white">
+                                Te quiero mucho,<br> poquito,<br>nada..
+                            </h1>
+                        </div>
+                        <div class="card-footer border-0 bg-transparent">
+                            <div class="field mx-auto mb-4">
+                                <div class="mouse"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="section bg-secondary" id="nosotros">
+            <div class="container">
+                <h2 class="text-xxl x-medium font-cinzel text-white text-start position-relative my-2 z-0">
+                    Sobre Nosotros:
+                    <div class="line-nos"></div>
+                </h2>
+                <div class="row">
+                    <div class="card bg-transparent border-0">
+                        <div class="card-body">
+                            <div class="row justify-content-center align-items-center my-3">
+                                <div class="col-12 col-lg-6 bg-transparent d-flex align-items-center">
+                                    <div class="card-body pe-3 pe-lg-5 mb-3">
+                                        <p class="card-text font-radley text-x-medium text-white text-start">
+                                            Con más de veinte años de experiencia en el apasionante mundo de las artesanías, en "Te quiero mucho,
+                                            poquito, nada" hemos dedicado nuestra trayectoria a transformar materiales simples en piezas únicas
+                                            llenas de creatividad y amor por el detalle. Desde nuestros inicios con la porcelana fría,
+                                            hemos expandido constantemente nuestros conocimientos y técnicas, evolucionando para ofrecer
+                                            una variedad de productos que reflejan nuestra pasión por el arte.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-lg-6">
+                                    <div class="row g-3">
+                                        <div class="col-6">
+                                            <div class="me-1 rounded-4" style="background: url('./themes/images/nos-p-1.jpg'); background-size: cover; background-position: center; height: 200px;"></div>
+                                        </div>
+                                        <div class="col-6">
+                                            <div class="me-1 rounded-4" style="background: url('./themes/images/nos-p-2.jpg'); background-size: cover; background-position: center; height: 200px;"></div>
+                                        </div>
+                                        <div class="col-6">
+                                            <div class="me-1 rounded-4" style="background: url('./themes/images/nos-p-3.jpg'); background-size: cover; background-position: center; height: 200px;"></div>
+                                        </div>
+                                        <div class="col-6">
+                                            <div class="me-1 rounded-4" style="background: url('./themes/images/nos-p-4.jpg'); background-size: cover; background-position: center; height: 200px;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card bg-transparent border-0">
+                        <div class="card-body">
+                            <div class="row justify-content-center align-items-center my-3">
+                                <div class="col-12 col-lg-6">
+                                    <div class="row g-3">
+                                        <div class="col-6">
+                                            <div class="me-1 rounded-4" style="background: url('./themes/images/nos-p-6.jpg'); background-size: cover; background-position: center; height: 200px;"></div>
+                                        </div>
+                                        <div class="col-6">
+                                            <div class="me-1 rounded-4" style="background: url('./themes/images/nos-p-11.jpg'); background-size: cover; background-position: center; height: 200px;"></div>
+                                        </div>
+                                        <div class="col-6">
+                                            <div class="me-1 rounded-4" style="background: url('./themes/images/nos-p-12.jpg'); background-size: cover; background-position: center; height: 200px;"></div>
+                                        </div>
+                                        <div class="col-6">
+                                            <div class="me-1 rounded-4" style="background: url('./themes/images/nos-p-7.jpg'); background-size: cover; background-position: center; height: 200px;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-lg-6 bg-transparent">
+                                    <div class="card-body pe-3 pe-lg-5 mb-3">
+                                        <p class="card-text font-radley text-x-medium text-white text-start">
+                                            Nuestro compromiso es seguir aprendiendo y creciendo, para ofrecer siempre
+                                            productos de la más alta calidad que lleven un toque artesanal a cada rincón
+                                            de tu hogar. Cada pieza que creamos cuenta una historia y está diseñada con
+                                            el corazón, porque creemos que las pequeñas cosas también pueden transmitir
+                                            grandes emociones.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                <!--<div class="card bg-transparent border-0">
+                        <div class="card-body">
+                            <div class="row justify-content-center align-items-center my-3">
+                                <div class="col-12 col-lg-6">
+                                    <div class="row g-3">
+                                        <div class="col-6">
+                                            <div class="me-1 rounded-4" style="background: url('./themes/images/nos-1.jpg'); background-size: cover; background-position: center; height: 200px;"></div>
+                                        </div>
+                                        <div class="col-6">
+                                            <div class="me-1 rounded-4" style="background: url('./themes/images/nos-p-8.jpg'); background-size: cover; background-position: center; height: 200px;"></div>
+                                        </div>
+                                        <div class="col-6">
+                                            <div class="me-1 rounded-4" style="background: url('./themes/images/nos-p-9.jpg'); background-size: cover; background-position: center; height: 200px;"></div>
+                                        </div>
+                                        <div class="col-6">
+                                            <div class="me-1 rounded-4" style="background: url('./themes/images/nos-p-10.jpg'); background-size: cover; background-position: center; height: 200px;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-lg-6 bg-transparent">
+                                    <div class="card-body pe-3 pe-lg-5 mb-3">
+                                        <p class="card-text font-radley text-x-medium text-white text-start">
+                                            A lo largo de los años, hemos incorporado nuevas disciplinas y materiales a nuestra oferta,
+                                            incluyendo cajitas de madera decoradas, bandejas con la delicada técnica del decoupage,
+                                            macetitas pintadas a mano, adornos encantadores de porcelana fría, marcos de fotos personalizados
+                                            y hasta zapatillas pintadas que convierten cada paso en una expresión de estilo único.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div> -->
+                </div>
+            </div>
+        </section>
+        <section class="section bg-white-soft" id="productos">
+            <div class="container">
+                <h2 class="text-white text-uppercase mb-4 position-relative z-1">
+                    Productos
+                    <div class="line-secondary bg-secondary position-absolute z-n1"></div>
+                </h2>
+                <div class="d-flex align-items-start mb-4">
+                    <div class="d-flex flex-column flex-lg-row bg-danger px-4 py-3 btns-cont-pill">
+                        <button class="btn btn-category d-flex align-items-center rounded-pill me-2 me-md-3 active" type="button" onclick="filterCategory(event, 'categoria')">
+                            <div class="text-btn-01 medium mb-0 text-nowrap">Todas las categorías</div>
+                        </button>
+                        <button class="btn btn-category d-flex align-items-center rounded-pill me-2 me-md-3" type="button" onclick="filterCategory(event, 'categoria-porcelana')">
+                            <div class="text-btn-01 medium mb-0 text-nowrap">Número Porcelana</div>
+                        </button>
+                        <button class="btn btn-category d-flex align-items-center rounded-pill me-2 me-md-3" type="button" onclick="filterCategory(event, 'categoria-celebraciones')">
+                            <div class="text-btn-01 medium mb-0 text-nowrap">Celebraciones</div>
+                        </button>
+                        <button class="btn btn-category d-flex align-items-center rounded-pill me-2 me-md-3" type="button" onclick="filterCategory(event, 'categoria-personajes')">
+                            <div class="text-btn-01 medium mb-0 text-nowrap">Personajes</div>
+                        </button>
+                        <button class="btn btn-category d-flex align-items-center rounded-pill me-2 me-md-3" type="button" onclick="filterCategory(event, 'categoria-animales')">
+                            <div class="text-btn-01 medium mb-0 text-nowrap">Animales</div>
+                        </button>
+                        <button class="btn btn-category d-flex align-items-center rounded-pill" type="button" onclick="filterCategory(event, 'categoria-otros')">
+                            <div class="text-btn-01 medium mb-0 text-nowrap">Otros</div>
+                        </button>
+                    </div>
+                </div>
+                <div class="row g-4" id="categoria">
+                    <div class="col-12 col-md-6 col-lg-4 categoria categoria-porcelana">
+                        <div class="card prod-card bg-secondary rounded-4">
+                            <img src="themes/images/nos-p-6.jpg" alt="Producto" class="prod-img rounded-4">
+                            <div class="card-body d-flex flex-column justify-content-center align-items-center my-3 my-md-4">
+                                <h4 class="text-white bold mb-3 mb-md-4">Número Sticker Corazón</h4>
+                                <h5 class="text-white bold mb-3 mb-md-4 precio" data-id="1"></h5>
+                                <a href="#" class="btn btn-white-soft btn-text-01 btn-agregar" data-id="1" onclick="event.preventDefault(); agregarAlCarrito(1)">Agregar al carrito</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4 categoria categoria-porcelana">
+                        <div class="card prod-card bg-secondary rounded-4">
+                            <img src="themes/images/nos-p-7.jpg" alt="Producto" class="prod-img rounded-4">
+                            <div class="card-body d-flex flex-column justify-content-center align-items-center my-3 my-md-4">
+                                <h4 class="text-white bold mb-3 mb-md-4">Número Mario</h4>
+                                <h5 class="text-white bold mb-3 mb-md-4 precio" data-id="2"></h5>
+                                <a href="#" class="btn btn-white-soft btn-text-01 btn-agregar" data-id="2" onclick="event.preventDefault(); agregarAlCarrito(2)">Agregar al carrito</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4 categoria categoria-porcelana">
+                        <div class="card prod-card bg-secondary rounded-4">
+                            <img src="themes/images/numero-2.jpg" alt="Producto" class="prod-img rounded-4">
+                            <div class="card-body d-flex flex-column justify-content-center align-items-center my-3 my-md-4">
+                                <h4 class="text-white bold mb-3 mb-md-4">Número Toy Story</h4>
+                                <h5 class="text-white bold mb-3 mb-md-4 precio" data-id="3"></h5>
+                                <a href="#" class="btn btn-white-soft btn-text-01 btn-agregar" data-id="3" onclick="event.preventDefault(); agregarAlCarrito(3)">Agregar al carrito</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4 categoria categoria-celebraciones">
+                        <div class="card prod-card bg-secondary rounded-4">
+                            <img src="themes/images/fiesta-1.jpg" alt="Producto" class="prod-img rounded-4">
+                            <div class="card-body d-flex flex-column justify-content-center align-items-center my-3 my-md-4">
+                                <h4 class="text-white bold mb-3 mb-md-4">Arbolito de Navidad</h4>
+                                <h5 class="text-white bold mb-3 mb-md-4 precio" data-id="4"></h5>
+                                <a href="#" class="btn btn-white-soft btn-text-01 btn-agregar" data-id="4" onclick="event.preventDefault(); agregarAlCarrito(4)">Agregar al carrito</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4 categoria categoria-celebraciones">
+                        <div class="card prod-card bg-secondary rounded-4">
+                            <img src="themes/images/fiesta.jpg" alt="Producto" class="prod-img rounded-4">
+                            <div class="card-body d-flex flex-column justify-content-center align-items-center my-3 my-md-4">
+                                <h4 class="text-white bold mb-3 mb-md-4">Animalitos Navideños</h4>
+                                <h5 class="text-white bold mb-3 mb-md-4 precio" data-id="5"></h5>
+                                <a href="#" class="btn btn-white-soft btn-text-01 btn-agregar" data-id="5" onclick="event.preventDefault(); agregarAlCarrito(5)">Agregar al carrito</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4 categoria categoria-celebraciones">
+                        <div class="card prod-card bg-secondary rounded-4">
+                            <img src="themes/images/boda.jpg" alt="Producto" class="prod-img rounded-4">
+                            <div class="card-body d-flex flex-column justify-content-center align-items-center my-3 my-md-4">
+                                <h4 class="text-white bold mb-3 mb-md-4">Arreglo de Boda</h4>
+                                <h5 class="text-white bold mb-3 mb-md-4 precio" data-id="6"></h5>
+                                <a href="#" class="btn btn-white-soft btn-text-01 btn-agregar" data-id="6" onclick="event.preventDefault(); agregarAlCarrito(6)">Agregar al carrito</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4 categoria categoria-celebraciones">
+                        <div class="card prod-card bg-secondary rounded-4">
+                            <img src="themes/images/confirmacion.jpg" alt="Producto" class="prod-img rounded-4">
+                            <div class="card-body d-flex flex-column justify-content-center align-items-center my-3 my-md-4">
+                                <h4 class="text-white bold mb-3 mb-md-4">Arreglo de Confirmación</h4>
+                                <h5 class="text-white bold mb-3 mb-md-4 precio" data-id="7"></h5>
+                                <a href="#" class="btn btn-white-soft btn-text-01 btn-agregar" data-id="7" onclick="event.preventDefault(); agregarAlCarrito(7)">Agregar al carrito</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4 categoria categoria-celebraciones">
+                        <div class="card prod-card bg-secondary rounded-4">
+                            <img src="themes/images/bautizo.jpg" alt="Producto" class="prod-img rounded-4">
+                            <div class="card-body d-flex flex-column justify-content-center align-items-center my-3 my-md-4">
+                                <h4 class="text-white bold mb-3 mb-md-4">Arreglo Bautizo</h4>
+                                <h5 class="text-white bold mb-3 mb-md-4 precio" data-id="8"></h5>
+                                <a href="#" class="btn btn-white-soft btn-text-01 btn-agregar" data-id="8" onclick="event.preventDefault(); agregarAlCarrito(8)">Agregar al carrito</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4 categoria categoria-personajes">
+                        <div class="card prod-card bg-secondary rounded-4">
+                            <img src="themes/images/personaje-1.jpg" alt="Producto" class="prod-img rounded-4">
+                            <div class="card-body d-flex flex-column justify-content-center align-items-center my-3 my-md-4">
+                                <h4 class="text-white bold mb-3 mb-md-4">Chimuelo</h4>
+                                <h5 class="text-white bold mb-3 mb-md-4 precio" data-id="9"></h5>
+                                <a href="#" class="btn btn-white-soft btn-text-01 btn-agregar" data-id="9" onclick="event.preventDefault(); agregarAlCarrito(9)">Agregar al carrito</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4 categoria categoria-personajes">
+                        <div class="card prod-card bg-secondary rounded-4">
+                            <img src="themes/images/personaje-2.jpg" alt="Producto" class="prod-img rounded-4">
+                            <div class="card-body d-flex flex-column justify-content-center align-items-center my-3 my-md-4">
+                                <h4 class="text-white bold mb-3 mb-md-4">El principito</h4>
+                                <h5 class="text-white bold mb-3 mb-md-4 precio" data-id="10"></h5>
+                                <a href="#" class="btn btn-white-soft btn-text-01 btn-agregar" data-id="10" onclick="event.preventDefault(); agregarAlCarrito(10)">Agregar al carrito</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4 categoria categoria-personajes">
+                        <div class="card prod-card bg-secondary rounded-4">
+                            <img src="themes/images/personaje-3.jpg" alt="Producto" class="prod-img rounded-4">
+                            <div class="card-body d-flex flex-column justify-content-center align-items-center my-3 my-md-4">
+                                <h4 class="text-white bold mb-3 mb-md-4">Iron Man</h4>
+                                <h5 class="text-white bold mb-3 mb-md-4 precio" data-id="11"></h5>
+                                <a href="#" class="btn btn-white-soft btn-text-01 btn-agregar" data-id="11" onclick="event.preventDefault(); agregarAlCarrito(11)">Agregar al carrito</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4 categoria categoria-animales">
+                        <div class="card prod-card bg-secondary rounded-4">
+                            <img src="themes/images/nos-p-1.jpg" alt="Producto" class="prod-img rounded-4">
+                            <div class="card-body d-flex flex-column justify-content-center align-items-center my-3 my-md-4">
+                                <h4 class="text-white bold mb-3 mb-md-4">Selva</h4>
+                                <h5 class="text-white bold mb-3 mb-md-4 precio" data-id="12"></h5>
+                                <a href="#" class="btn btn-white-soft btn-text-01 btn-agregar" data-id="12" onclick="event.preventDefault(); agregarAlCarrito(12)">Agregar al carrito</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4 categoria categoria-animales">
+                        <div class="card prod-card bg-secondary rounded-4">
+                            <img src="themes/images/nos-p-2.jpg" alt="Producto" class="prod-img rounded-4">
+                            <div class="card-body d-flex flex-column justify-content-center align-items-center my-3 my-md-4">
+                                <h4 class="text-white bold mb-3 mb-md-4">Mar</h4>
+                                <h5 class="text-white bold mb-3 mb-md-4 precio" data-id="13"></h5>
+                                <a href="#" class="btn btn-white-soft btn-text-01 btn-agregar" data-id="13" onclick="event.preventDefault(); agregarAlCarrito(13)">Agregar al carrito</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4 categoria categoria-animales">
+                        <div class="card prod-card bg-secondary rounded-4">
+                            <img src="themes/images/nos-p-3.jpg" alt="Producto" class="prod-img rounded-4">
+                            <div class="card-body d-flex flex-column justify-content-center align-items-center my-3 my-md-4">
+                                <h4 class="text-white bold mb-3 mb-md-4">Bosque</h4>
+                                <h5 class="text-white bold mb-3 mb-md-4 precio" data-id="14"></h5>
+                                <a href="#" class="btn btn-white-soft btn-text-01 btn-agregar" data-id="14" onclick="event.preventDefault(); agregarAlCarrito(14)">Agregar al carrito</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4 categoria categoria-otros">
+                        <div class="card prod-card bg-secondary rounded-4">
+                            <img src="themes/images/maceta-2.jpg" alt="Producto" class="prod-img rounded-4">
+                            <div class="card-body d-flex flex-column justify-content-center align-items-center my-3 my-md-4">
+                                <h4 class="text-white bold mb-3 mb-md-4">Macetas</h4>
+                                <h5 class="text-white bold mb-3 mb-md-4 precio" data-id="15"></h5>
+                                <a href="#" class="btn btn-white-soft btn-text-01 btn-agregar" data-id="15" onclick="event.preventDefault(); agregarAlCarrito(15)">Agregar al carrito</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4 categoria categoria-otros">
+                        <div class="card prod-card bg-secondary rounded-4">
+                            <img src="themes/images/nos-p-9.jpg" alt="Producto" class="prod-img rounded-4">
+                            <div class="card-body d-flex flex-column justify-content-center align-items-center my-3 my-md-4">
+                                <h4 class="text-white bold mb-3 mb-md-4">Zapatillas</h4>
+                                <h5 class="text-white bold mb-3 mb-md-4 precio" data-id="16"></h5>
+                                <a href="#" class="btn btn-white-soft btn-text-01 btn-agregar" data-id="16" onclick="event.preventDefault(); agregarAlCarrito(16)">Agregar al carrito</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4 categoria categoria-otros">
+                        <div class="card prod-card bg-secondary rounded-4">
+                            <img src="themes/images/nos-p-10.jpg" alt="Producto" class="prod-img rounded-4">
+                            <div class="card-body d-flex flex-column justify-content-center align-items-center my-3 my-md-4">
+                                <h4 class="text-white bold mb-3 mb-md-4">Cuadro</h4>
+                                <h5 class="text-white bold mb-3 mb-md-4 precio" data-id="17"></h5>
+                                <a href="#" class="btn btn-white-soft btn-text-01 btn-agregar" data-id="17" onclick="event.preventDefault(); agregarAlCarrito(17)">Agregar al carrito</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4 categoria categoria-otros">
+                        <div class="card prod-card bg-secondary rounded-4">
+                            <img src="themes/images/bandeja-2.jpg" alt="Producto" class="prod-img rounded-4">
+                            <div class="card-body d-flex flex-column justify-content-center align-items-center my-3 my-md-4">
+                                <h4 class="text-white bold mb-3 mb-md-4">Bandeja</h4>
+                                <h5 class="text-white bold mb-3 mb-md-4 precio" data-id="18"></h5>
+                                <a href="#" class="btn btn-white-soft btn-text-01 btn-agregar" data-id="18" onclick="event.preventDefault(); agregarAlCarrito(18)">Agregar al carrito</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="section bg-secondary" id="contacto">
+        <div class="container">
+            <div class="row">
+                <h2 class="text-white bold text-center">Proximamente....</h2>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal fade" id="modalMensaje" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalMensajeTitulo"></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="modalMensajeBody"></div>
+            <div class="modal-footer" id="modalMensajeFooter"></div>
+            </div>
+        </div>
+    </div>
+</body>
+
+    <script src="./themes/librerias/bootstrap.bundle.min.js"></script>
+    <script src="./themes/js/app.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+
+
+    </script>
+
+    <script>
+        AOS.init();
+    </script>
+
+</html>
